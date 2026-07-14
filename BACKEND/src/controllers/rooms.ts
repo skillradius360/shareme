@@ -1,0 +1,54 @@
+import WebSocket from "ws";
+import { uuid } from "uuidv4";
+
+interface User  {
+      userId?: string,
+      name?: string;
+      wsObj?: WebSocket;
+    
+  };
+
+  interface mainRoomSchema{
+    user:User[],
+    roomData:string
+  }
+interface RoomStruct{
+  [roomId:string]:mainRoomSchema
+}
+
+export const roomObj: RoomStruct = {};
+
+export function createRoom(roomId: string,socket: WebSocket
+) {
+  roomObj[roomId] = {
+    user:[],
+    roomData:""
+  };
+
+}
+
+export function joinRoom(roomId: string,name: string,socket: WebSocket) {
+  if (!roomObj[roomId]) {
+    throw new Error("Room not found");
+  }
+
+roomObj[roomId].user.push({
+  userId: uuid(),
+  name,
+  wsObj: socket,
+});
+
+}
+
+export function broadcast(roomId:string,message:string, socket:WebSocket){
+  if(!message) throw new Error("message not passed")
+
+try {
+    roomObj[roomId]?.user.map((data)=>{
+      data.wsObj?.send(message.toString())
+    })
+    roomObj[roomId]!.roomData+=message
+} catch (error) {
+  console.error(error)
+}
+}

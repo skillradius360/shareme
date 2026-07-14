@@ -1,0 +1,21 @@
+
+function createRoomFn(roomId: string) {
+    if (!roomId) throw new Error("roomId not passed")
+    return {
+        "state": "CREATE",
+        "roomId": roomId,
+    }
+}
+
+
+
+function joinRoomFn(roomId:string,name:string,socket:WebSocket){
+    return {
+    roomId:roomId,
+    name:name,
+    wsObj: socket,
+}   
+
+}
+
+export { createRoomFn, joinRoomFn }

@@ -19,8 +19,9 @@ function CreateRoom({setStatus,setRoomId}){
 }
 
 
-function JoinRoom(setStatus,setRoomId){
-    const [text,setText] = useState("")
+function JoinRoom({setStatus,setRoomId,setName}){
+    const [text,setText] = useState<string>("")
+    const [name,setNames] = useState<string>("")
 
   return (
       <div>
@@ -28,9 +29,12 @@ function JoinRoom(setStatus,setRoomId){
       <form onSubmit={
         (e)=>{e.preventDefault()
           setRoomId(text)
+          setNames(name)
           setStatus("JOIN")}
       }>
         <input type="text" onChange={(e)=>setText(e.target.value)}/>
+        <input type="text" onChange={(e)=>setName(e.target.value)}/>
+
         <button type='submit'>create</button></form>
     </div>
   )

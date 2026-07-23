@@ -19,4 +19,15 @@ function joinRoomFn(roomId:string,name:string,socket:WebSocket){
 
 }
 
-export { createRoomFn, joinRoomFn }
+
+function castRoomFn(roomId:string,message:string){
+    return {
+    "state":"ALLCAST", 
+    roomId:roomId,
+    message:message
+    
+}   
+
+}
+
+export { createRoomFn, joinRoomFn, castRoomFn }

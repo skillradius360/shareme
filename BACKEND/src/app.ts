@@ -31,7 +31,7 @@ wss.on("connection", function connection(ws: WebSocket) {
     }
 
     if (text.state === "ALLCAST") {
-      broadcast(text.roomId,text.message, ws);
+      broadcast(text.roomId,text.message);
       console.log(roomObj)
     }
 

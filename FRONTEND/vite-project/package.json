@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@lexical/react": "^0.48.0",
+    "lexical": "^0.48.0",
     "quill": "^2.0.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"

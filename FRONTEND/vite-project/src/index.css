@@ -109,3 +109,51 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ */
+.editor-container {
+  width: 700px;
+  margin: 40px auto;
+  position: relative;
+}
+
+.editor-input {
+  min-height: 300px;
+  padding: 16px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  outline: none;
+  box-sizing: border-box;
+
+  text-align: left;
+  vertical-align: top;
+
+  display: block;
+  width: 100%;
+
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.editor-placeholder {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+
+  color: #9ca3af;
+  pointer-events: none;
+
+  user-select: none;
+}

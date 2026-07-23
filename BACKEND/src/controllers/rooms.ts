@@ -28,19 +28,27 @@ export function createRoom(roomId: string,socket: WebSocket
 }
 
 export function joinRoom(roomId: string,name: string,socket: WebSocket) {
+
   if (!roomObj[roomId]) {
     throw new Error("Room not found");
   }
 
+const isPresent = roomObj[roomId].user.filter((data)=>data.name==name)
+console.log(isPresent)
+if(isPresent) {
+  console.log("User already present")
+  return
+}
+
 roomObj[roomId].user.push({
   userId: uuid(),
-  name,
+  name:name,
   wsObj: socket,
 });
 
 }
 
-export function broadcast(roomId:string,message:string, socket:WebSocket){
+export function broadcast(roomId:string,message:string){
   if(!message) throw new Error("message not passed")
 
 try {

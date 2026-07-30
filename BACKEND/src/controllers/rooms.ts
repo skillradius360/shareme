@@ -35,7 +35,7 @@ export function joinRoom(roomId: string,name: string,socket: WebSocket) {
 
 const isPresent = roomObj[roomId].user.filter((data)=>data.name==name)
 console.log(isPresent)
-if(isPresent) {
+if(isPresent && isPresent.length>0) {
   console.log("User already present")
   return
 }
@@ -46,6 +46,10 @@ roomObj[roomId].user.push({
   wsObj: socket,
 });
 
+roomObj[roomId]?.user.map((data)=>{
+      data.wsObj?.send(JSON.stringify({"broadData":roomObj[roomId]?.roomData}))
+    })
+
 }
 
 export function broadcast(roomId:string,message:string){
@@ -53,9 +57,9 @@ export function broadcast(roomId:string,message:string){
 
 try {
     roomObj[roomId]?.user.map((data)=>{
-      data.wsObj?.send(message.toString())
+      data.wsObj?.send(JSON.stringify({"broadData":message.toString()}))
     })
-    roomObj[roomId]!.roomData+=message
+    roomObj[roomId]!.roomData=message
 } catch (error) {
   console.error(error)
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   createRoomFn,
   joinRoomFn,
@@ -15,39 +15,41 @@ function App() {
   const [status, setStatus] = useState("");
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
+  const [incoming, setIncoming] = useState<{ broadData?: string } | null>(null);
+  const [socketReady, setSocketReady] = useState(false);
 
   const socketRef = useRef<WebSocket | null>(null);
 
   // Create socket once
   useEffect(() => {
-    socketRef.current = new WebSocket("ws://localhost:8080");
-
-    socketRef.current.onopen = () => {
+    const socket = new WebSocket("ws://localhost:8080");
+    socketRef.current = socket;
+    
+    socket.onopen = () => {
+      setSocketReady(true);
       console.log("Connected");
     };
 
-    socketRef.current.onmessage = (event) => {
+    socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
+      setIncoming(data);
       console.log("Received:", data);
-
-      // Example:
-      // setMessage(data.roomData);
     };
 
-    socketRef.current.onclose = () => {
+    socket.onclose = () => {
+      setSocketReady(false);
       console.log("Disconnected");
     };
 
     return () => {
-      socketRef.current?.close();
+      socket.close();
     };
   }, []);
-
-  // Send whenever state changes
+  
   useEffect(() => {
-    if (!socketRef.current) return;
+    if (!socketReady || !socketRef.current) return;
     if (socketRef.current.readyState !== WebSocket.OPEN) return;
-
+  
     if (status === "CREATE") {
       socketRef.current.send(
         JSON.stringify(createRoomFn(roomId))
@@ -56,7 +58,7 @@ function App() {
 
     if (status === "JOIN") {
       socketRef.current.send(
-        JSON.stringify(joinRoomFn(roomId, name,socketRef.current))
+        JSON.stringify(joinRoomFn(roomId, name))
       );
     }
 
@@ -84,7 +86,13 @@ function App() {
         setStatus={setStatus}
         setRoomId={setRoomId}
         setMessage={setMessage}
+        incoming={incoming}
       />
+
+      <div>
+        <h2>BROADCASTED MESSAGE</h2>
+        <pre>{incoming?.broadData ?? "No message received yet"}</pre>
+      </div>
     </div>
   );
 }

@@ -27,6 +27,8 @@ wss.on("connection", function connection(ws: WebSocket) {
 
     if (text.state === "JOIN") {
       joinRoom(text.roomId,text.name, ws);
+      // broadcast(text.roomId,text.message);
+
       console.log(roomObj)
     }
 

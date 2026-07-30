@@ -1,7 +1,21 @@
-import { useEffect, useState } from "react"
-import { Editor } from "../../utils/Editor"
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react"
 
-function CreateRoom({setStatus,setRoomId}){
+type TextSetter = Dispatch<SetStateAction<string>>;
+
+type CreateRoomProps = {
+  setStatus: TextSetter;
+  setRoomId: TextSetter;
+};
+
+type JoinRoomProps = CreateRoomProps & {
+  setName: TextSetter;
+};
+
+type AllCastFnProps = CreateRoomProps & {
+  setMessage: TextSetter;
+};
+
+function CreateRoom({setStatus,setRoomId}: CreateRoomProps){
   const [text,setText] = useState("")
 
 
@@ -20,7 +34,7 @@ function CreateRoom({setStatus,setRoomId}){
 }
 
 
-function JoinRoom({setStatus,setRoomId,setName}){
+function JoinRoom({setStatus,setRoomId,setName}: JoinRoomProps){
     const [text,setText] = useState<string>("")
     const [name,setNames] = useState<string>("")
 
@@ -40,7 +54,7 @@ function JoinRoom({setStatus,setRoomId,setName}){
     </div>
   )
 }
-function AllCastFn({ setStatus, setRoomId, setMessage ,datas}) {
+function AllCastFn({ setStatus, setRoomId, setMessage,incoming}) {
   const [room, setRoom] = useState("");
   const [data, setData] = useState("");
 
@@ -50,7 +64,7 @@ function AllCastFn({ setStatus, setRoomId, setMessage ,datas}) {
           setRoomId(room);
           setMessage(data);
           setStatus("ALLCAST");
-  },[data,setData])
+  },[data, room, setMessage, setRoomId, setStatus])
 
 
   return (
@@ -63,7 +77,8 @@ function AllCastFn({ setStatus, setRoomId, setMessage ,datas}) {
           placeholder="Room ID"
         />
 
-        <Editor data={data} setData={setData} />
+        {/* <Editor data={incoming} setData={setData} /> */}
+        <textarea name="" id="" value={incoming?.broadData} onChange={e=>setData(e.target.value)}></textarea>
 
 
     </div>

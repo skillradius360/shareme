@@ -9,12 +9,11 @@ function createRoomFn(roomId: string) {
 
 
 
-function joinRoomFn(roomId:string,name:string,socket:WebSocket){
+function joinRoomFn(roomId:string,name:string){
     return {
     "state":"JOIN", 
     roomId:roomId,
     name:name,
-    wsObj: socket,
 }   
 
 }
